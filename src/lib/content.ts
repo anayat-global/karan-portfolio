@@ -65,6 +65,16 @@ async function fromStrapi<T>(path: string, params: string): Promise<T[]> {
 }
 
 let blogCache: Promise<BlogPost[]> | undefined;
+// Stored descriptions that were wrong (another post's text) or too long for search results.
+const DESCRIPTION_FIXES: Record<string, string> = {
+  'why-hire-a-python-developer-for-you-software-business':
+    'Thinking of hiring a Python developer for your software business? See what they can build, the skills to look for and how to choose.',
+  'pros-and-challenges-of-twilio-api-services':
+    'The pros and challenges of Twilio API services, and what to know before building reliable communication features.',
+  '8-types-of-websites-you-can-create-with-a-freelance-wordpress-developer':
+    'Eight types of websites a freelance WordPress developer can build for you, and how to choose the right one.',
+};
+
 export function getBlogPosts(): Promise<BlogPost[]> {
   return (blogCache ??= (async () => {
     const rows: any[] = await fromStrapi('/api/blog-posts', 'sort=publishDate:desc&populate[0]=featuredImage');
@@ -73,7 +83,7 @@ export function getBlogPosts(): Promise<BlogPost[]> {
       posts = rows.map((p) => ({
         slug: p.slug,
         title: p.title,
-        description: p.metaDescription || excerpt(p.content, 155),
+        description: DESCRIPTION_FIXES[p.slug] || p.metaDescription || excerpt(p.content, 155),
         excerpt: p.excerpt || excerpt(p.content),
         content: fixLegacyLinks(p.content),
         image: resolveMediaUrl(p.featuredImage?.url) || FALLBACK_IMAGE,

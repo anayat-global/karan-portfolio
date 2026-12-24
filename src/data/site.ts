@@ -13,7 +13,7 @@ export const SITE = {
   facebook: 'https://www.facebook.com/people/Karandeep-Arora/pfbid0VCAgKirxjRYJRbKKGSZdLKoYgQjWQDXquWvJBfDtQUZsjAwb1GWTLgkTyi3tXT28l/',
   instagram: 'https://www.instagram.com/dev__karandeeparora/',
   defaultDescription:
-    'Karandeep Arora is a freelance full stack developer in India with 10 years of experience in WordPress, React JS, Twilio, Python, PHP, Magento and backend development.',
+    'Karandeep Arora is a freelance full stack developer in India with 10 years in WordPress, React, Twilio, Python, PHP and Magento.',
 };
 
 // Contact form -> shared Strapi `lead-submission` endpoint (same as anayatglobal.com).
